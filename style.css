@@ -1,0 +1,105 @@
+/* Shared styles for kevingithub.github.io — plain, clean, mobile-friendly. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1c1c1c;
+  background: #fff;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+a { color: #0f766e; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; margin: 0 0 4px; }
+p { margin: 0 0 14px; }
+.sub { color: #555; font-size: 1.05rem; }
+
+header .tagline { color: #555; margin-bottom: 24px; }
+
+/* Project cards */
+.card {
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.card p { margin-bottom: 8px; }
+.card p:last-child { margin-bottom: 0; }
+.card .meta { color: #666; font-size: 0.92rem; }
+.card .links a { margin-right: 14px; font-weight: 600; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0f766e;
+  border: 1px solid #0f766e;
+  border-radius: 999px;
+  padding: 1px 9px;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+
+/* Deliverable list on the waitlist page */
+.deliverables { list-style: none; padding: 0; margin: 0 0 8px; }
+.deliverables li {
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.deliverables li p:last-child { margin-bottom: 0; }
+
+/* Waitlist form */
+form {
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 8px;
+}
+label { display: block; font-weight: 600; font-size: 0.95rem; margin: 14px 0 4px; }
+label:first-child { margin-top: 0; }
+input, textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+}
+input:focus, textarea:focus { outline: 2px solid #0f766e; outline-offset: 1px; border-color: #0f766e; }
+textarea { resize: vertical; min-height: 72px; }
+button {
+  margin-top: 18px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #0f766e;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+button:hover { background: #0d5f58; }
+.form-note { color: #666; font-size: 0.9rem; margin-top: 12px; margin-bottom: 0; }
+
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+  color: #777;
+  font-size: 0.9rem;
+}
+footer a { color: #777; }
+.back { display: inline-block; margin-bottom: 20px; font-size: 0.95rem; }

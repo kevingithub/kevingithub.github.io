@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PRODUCT NAME: "AI Agent SEO" (working title — no final name yet).
+     To rename, update these three places: the <title> above,
+     the <h1> below, and the footer at the bottom of this file. -->
+<title>AI Agent SEO — Get found. Get mentioned.</title>
+<meta name="description" content="AI Agent SEO: keyword research, competitor snapshots, and weekly GEO reports for indie developers with a shipped product and no traffic. Free 5 runs; paid plans from $29.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+
+<a class="back" href="../">← Kevin Chen / Lanna Labs</a>
+
+<h1>AI Agent SEO</h1>
+<p class="sub">Get found by search. Get mentioned by AI. Built for indie developers who shipped a product — and can't get traffic.</p>
+
+<h2>Who it's for</h2>
+<p>You built the product. Nobody's finding it. You know content could bring users, but you don't know which keywords to target, what to write, or whether any of it is actually working. That's exactly what this does.</p>
+
+<h2>What you get</h2>
+<ul class="deliverables">
+  <li>
+    <h3>1. Keyword research — 20 keywords, ready to write</h3>
+    <p>20 keywords picked for your product, each with its intent, why you can win it, and a title and angle you can write tomorrow. The top 5 are prioritized so you know where to start.</p>
+  </li>
+  <li>
+    <h3>2. Competitor snapshot</h3>
+    <p>The main competitors in your niche, what they do well, and where you can beat them — so you stop guessing and start writing where you have an edge.</p>
+  </li>
+  <li>
+    <h3>3. Weekly GEO report</h3>
+    <p>Every week, the same 3 questions asked to ChatGPT and Perplexity: does your product get mentioned, how is it described, and which competitors show up instead — tracked week to week, so you can see whether your content is working.</p>
+  </li>
+</ul>
+
+<h2>Dogfooded on my own products</h2>
+<p>I ran this on three of my own apps — HablaYa, MoneyTrail, and Deep Sit. Each one got 20 keywords and a competitor snapshot. HablaYa's starting point: 0 mentions across 3 questions on ChatGPT. That's the "before" I'm working from.</p>
+
+<h2>Pricing</h2>
+<p>Free: 5 runs. Paid plans from $29.</p>
+
+<h2>Join the waitlist</h2>
+<p>Leave your email and I'll write when the waitlist opens.</p>
+
+<!-- ============================================================
+     WAITLIST FORM — TALLY EMBED GOES HERE
+     Form wiring pending. When the Tally form is ready, replace the
+     entire <form id="waitlist-form"> ... </form> block below with
+     the Tally embed code, and delete the "form-not-connected" note
+     underneath it. Do not point this form at any other endpoint.
+     ============================================================ -->
+<form id="waitlist-form" action="#" method="post">
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+  <label for="product-url">Product URL</label>
+  <input type="url" id="product-url" name="product-url" placeholder="https://yourproduct.com" autocomplete="url" required>
+
+  <label for="about">One sentence about your product</label>
+  <textarea id="about" name="about" placeholder="What does it do, and who is it for?" required></textarea>
+
+  <button type="submit">Join the waitlist</button>
+  <p class="form-note" id="form-not-connected" hidden>The waitlist form is being connected — nothing was sent yet. Please check back soon.</p>
+</form>
+<script>
+  // Temporary guard: there is no form backend yet, so never pretend a
+  // submission succeeded. Show an honest note instead. Remove this
+  // script together with the form when the Tally embed goes in.
+  document.getElementById('waitlist-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('form-not-connected').hidden = false;
+  });
+</script>
+
+<footer>
+  AI Agent SEO · © 2026 Kevin Chen · Lanna Labs · <a href="mailto:lannalabsone@gmail.com">lannalabsone@gmail.com</a>
+</footer>
+
+</main>
+</body>
+</html>
