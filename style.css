@@ -1,105 +1,300 @@
-/* Shared styles for kevingithub.github.io — plain, clean, mobile-friendly. */
+/* Citron Kite for kevingithub.github.io — brand accent #0F766E.
+   Tokens verified from ~/workspace/hablaya/design/boards/citron-kite/:
+   page #FFFFFF cards, #0B0D12 ink, #566070 secondary, #98A0AE muted,
+   #EEF0F6 tile bg, #E4E8EF dividers, sky #7ABAF7/#C6E3FD,
+   green #1FB36B, indigo #4B5BDB, yellow #FBE44B, orange #FF9A1F,
+   radii 24/28px, pills 9999px, shadow rgba(21,74,140,0.16) 0 10px 18px.
+   Accent swap (brand rule): lime #E5F558 -> brand green #0F766E everywhere.
+   Choice: page background is #EEF0F6 (the board's tile bg) so the white
+   28px cards float with shadow instead of needing thin gray borders. */
+:root {
+  --bg: #EEF0F6;
+  --card: #FFFFFF;
+  --ink: #0B0D12;
+  --ink-2: #566070;
+  --muted: #98A0AE;
+  --line: #E4E8EF;
+  --brand: #0F766E;
+  --brand-dark: #0D5F58;
+  --brand-soft: rgba(15, 118, 110, 0.12);
+  --sky-1: #7ABAF7;
+  --sky-2: #C6E3FD;
+  --green: #1FB36B;
+  --green-tint: #BFEBD0;
+  --indigo: #4B5BDB;
+  --indigo-tint: #D9DDE8;
+  --yellow-tint: #FCE08A;
+  --pink-tint: #FAD8CF;
+  --orange: #FF9A1F;
+  --radius-card: 28px;
+  --radius-tile: 24px;
+  --radius-pill: 9999px;
+  --shadow-card: rgba(21, 74, 140, 0.16) 0 10px 18px;
+  --shadow-card-lg: rgba(21, 74, 140, 0.18) 0 16px 30px;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #1c1c1c;
-  background: #fff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }
 
-main {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 48px 20px 64px;
-}
+::selection { background: var(--brand); color: #fff; }
 
-a { color: #0f766e; text-decoration: none; }
+a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.02em; }
-h2 { font-size: 1.25rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
-h3 { font-size: 1.05rem; margin: 0 0 4px; }
-p { margin: 0 0 14px; }
-.sub { color: #555; font-size: 1.05rem; }
-
-header .tagline { color: #555; margin-bottom: 24px; }
-
-/* Project cards */
-.card {
-  border: 1px solid #e3e3e3;
-  border-radius: 12px;
-  padding: 18px 20px;
-  margin-bottom: 14px;
+h1, h2, h3 {
+  font-family: Fredoka, "SF Pro Rounded", Inter, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
-.card p { margin-bottom: 8px; }
+h1 { font-size: 2.75rem; letter-spacing: -1.5px; margin: 18px 0 12px; }
+h2 { font-size: 1.5rem; margin: 44px 0 16px; }
+h3 { font-size: 1.2rem; margin: 0; }
+p { margin: 0 0 14px; }
+p:last-child { margin-bottom: 0; }
+
+/* ---- Hero: sky gradient, rounded bottom, brand-green glow ---- */
+.hero {
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 100%);
+  border-radius: 0 0 36px 36px;
+  padding: 56px 24px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.28) 0%, rgba(15, 118, 110, 0) 70%);
+}
+.hero-inner {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.hero--small { padding: 40px 24px 32px; }
+.hero--small h1 { font-size: 2.25rem; margin: 14px 0 10px; }
+
+/* Tilted sticker pill, from the board's speech-bubble sticker */
+.sticker {
+  display: inline-block;
+  transform: rotate(-3deg);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 7px;
+  padding: 8px 14px;
+  box-shadow: rgba(16, 48, 90, 0.22) 0 2px 3px;
+}
+.sticker::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 10px solid var(--brand);
+  border-right: 15px solid transparent;
+  margin-left: 20px;
+}
+
+.hero-intro {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  max-width: 560px;
+  margin: 0;
+}
+.sub {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  max-width: 600px;
+  margin: 0;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 8px 20px 64px;
+}
+
+/* ---- Project grid + cards ---- */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .projects { grid-template-columns: 1fr 1fr; }
+  .card--wide { grid-column: 1 / -1; }
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-lg);
+}
+.card p { color: var(--ink-2); font-size: 0.98rem; }
 .card p:last-child { margin-bottom: 0; }
-.card .meta { color: #666; font-size: 0.92rem; }
-.card .links a { margin-right: 14px; font-weight: 600; }
+.card .meta { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+
+/* Colored icon tile, from the board's 120px color block */
+.thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Fredoka, "SF Pro Rounded", sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.thumb--ai { font-size: 1.4rem; }
+.tint-sky { background: var(--sky-2); }
+.tint-green { background: var(--green-tint); }
+.tint-yellow { background: var(--yellow-tint); }
+.tint-pink { background: var(--pink-tint); }
+.tint-indigo { background: var(--indigo-tint); }
+
+/* Pill buttons + badges */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.btn:hover { background: var(--brand-dark); text-decoration: none; }
+.links { margin-top: auto; padding-top: 4px; }
+
 .badge {
   display: inline-block;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: #0f766e;
-  border: 1px solid #0f766e;
-  border-radius: 999px;
-  padding: 1px 9px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: var(--radius-pill);
+  padding: 3px 11px;
   margin-left: 8px;
   vertical-align: 2px;
 }
 
-/* Deliverable list on the waitlist page */
+/* Soft white tile for short notes (Writing, Contact) */
+.tile-note {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+  color: var(--ink-2);
+}
+.contact-card { align-items: flex-start; }
+.contact-card .btn { margin-right: 14px; }
+
+/* ---- Waitlist page: deliverable cards ---- */
 .deliverables { list-style: none; padding: 0; margin: 0 0 8px; }
 .deliverables li {
-  border: 1px solid #e3e3e3;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 12px;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+  margin-bottom: 16px;
 }
+.deliverables li h3 { margin-bottom: 6px; }
+.deliverables li p { color: var(--ink-2); }
 .deliverables li p:last-child { margin-bottom: 0; }
 
-/* Waitlist form */
+/* ---- Waitlist form ---- */
 form {
-  border: 1px solid #e3e3e3;
-  border-radius: 12px;
-  padding: 20px;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
   margin-top: 8px;
 }
-label { display: block; font-weight: 600; font-size: 0.95rem; margin: 14px 0 4px; }
+label { display: block; font-weight: 700; font-size: 0.95rem; margin: 16px 0 6px; }
 label:first-child { margin-top: 0; }
 input, textarea {
   width: 100%;
   font: inherit;
   color: inherit;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 10px 12px;
-  background: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: var(--bg);
 }
-input:focus, textarea:focus { outline: 2px solid #0f766e; outline-offset: 1px; border-color: #0f766e; }
+input:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; background: #fff; }
 textarea { resize: vertical; min-height: 72px; }
 button {
-  margin-top: 18px;
+  margin-top: 20px;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1rem;
   color: #fff;
-  background: #0f766e;
+  background: var(--brand);
   border: none;
-  border-radius: 8px;
-  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  padding: 0 28px;
+  height: 48px;
   cursor: pointer;
 }
-button:hover { background: #0d5f58; }
-.form-note { color: #666; font-size: 0.9rem; margin-top: 12px; margin-bottom: 0; }
+button:hover { background: var(--brand-dark); }
+.form-note { color: var(--ink-2); font-size: 0.9rem; margin-top: 14px; margin-bottom: 0; }
 
 footer {
   margin-top: 48px;
-  padding-top: 16px;
-  border-top: 1px solid #eee;
-  color: #777;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: 0.9rem;
 }
-footer a { color: #777; }
-.back { display: inline-block; margin-bottom: 20px; font-size: 0.95rem; }
+footer a { color: var(--muted); }
+.back {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: rgba(21, 74, 140, 0.14) 0 4px 10px;
+}
+.back:hover { text-decoration: none; background: var(--bg); }
+
+/* ---- Small screens ---- */
+@media (max-width: 639px) {
+  h1 { font-size: 2.25rem; }
+  .hero { padding: 44px 20px 28px; }
+  .hero--small h1 { font-size: 2rem; }
+  .card { padding: 20px; }
+  form { padding: 20px; }
+}
