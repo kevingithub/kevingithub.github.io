@@ -30,7 +30,7 @@
 <p>You built the product. Nobody's finding it. You know content could bring users, but you don't know which keywords to target, what to write, or whether any of it is actually working. That's exactly what this does.</p>
 
 <h2>What you get</h2>
-<ul class="deliverables">
+<ul class="deliverables" role="list">
   <li>
     <h3>1. Keyword research — 20 keywords, ready to write</h3>
     <p>20 keywords picked for your product, each with its intent, why you can win it, and a title and angle you can write tomorrow. The top 5 are prioritized so you know where to start.</p>
@@ -51,38 +51,12 @@
 <h2>Pricing</h2>
 <p>Free: 5 runs. Paid plans from $29.</p>
 
-<h2>Join the waitlist</h2>
-<p>Leave your email and I'll write when the waitlist opens.</p>
-
-<!-- ============================================================
-     WAITLIST FORM — TALLY EMBED GOES HERE
-     Form wiring pending. When the Tally form is ready, replace the
-     entire <form id="waitlist-form"> ... </form> block below with
-     the Tally embed code, and delete the "form-not-connected" note
-     underneath it. Do not point this form at any other endpoint.
-     ============================================================ -->
-<form id="waitlist-form" action="#" method="post">
-  <label for="email">Email</label>
-  <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-
-  <label for="product-url">Product URL</label>
-  <input type="url" id="product-url" name="product-url" placeholder="https://yourproduct.com" autocomplete="url" required>
-
-  <label for="about">One sentence about your product</label>
-  <textarea id="about" name="about" placeholder="What does it do, and who is it for?" required></textarea>
-
-  <button type="submit">Join the waitlist</button>
-  <p class="form-note" id="form-not-connected" hidden>The waitlist form is being connected — nothing was sent yet. Please check back soon.</p>
-</form>
-<script>
-  // Temporary guard: there is no form backend yet, so never pretend a
-  // submission succeeded. Show an honest note instead. Remove this
-  // script together with the form when the Tally embed goes in.
-  document.getElementById('waitlist-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('form-not-connected').hidden = false;
-  });
-</script>
+<h2>Waitlist opening soon</h2>
+<div class="availability">
+  <p>Signups aren't open yet. Please check back soon, or email me with questions about early access.</p>
+  <p class="links"><a class="btn" href="mailto:lannalabsone@gmail.com?subject=AI%20Agent%20SEO%20early%20access">Ask about early access</a></p>
+</div>
+<!-- Replace this availability notice with the Tally embed when signups open. -->
 
 <footer>
   AI Agent SEO · © 2026 Kevin Chen · Lanna Labs · <a href="mailto:lannalabsone@gmail.com">lannalabsone@gmail.com</a>
@@ -91,3 +65,4 @@
 </main>
 </body>
 </html>
+
